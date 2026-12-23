@@ -1,0 +1,104 @@
+/* Minimal Robinhood-inspired styling for Envirolytica portfolio */
+:root{
+  --bg:#0f1720; /* deep background */
+  --card:#0b1220;
+  --muted:#94a3b8;
+  --accent:#00d084; /* robinhood green */
+  --accent-2:#26e39a;
+  --glass: rgba(255,255,255,0.03);
+  --max-width:1100px;
+}
+body.template-portfolio{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #08101a 0%, #07121a 100%);
+  color: #e6eef8;
+  margin:0;
+}
+.rh-container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+.rh-header{background:var(--card);padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:1000}
+.rh-header .rh-container{display:flex;align-items:center;gap:16px}
+.rh-logo{font-weight:700;color:var(--accent);text-decoration:none;font-size:1.25rem}
+.rh-nav{display:flex;gap:18px;margin-left:24px}
+.rh-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.rh-right{margin-left:auto}
+.rh-cta{background:var(--accent);color:#02221a;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+
+.rh-hero{padding:64px 0 46px}
+.hero-inner{display:flex;flex-direction:column;gap:18px}
+.hero-inner{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero-title{font-size:48px;margin:0;line-height:1.02;color:#fff;text-align:left}
+.rh-hero{position:relative;overflow:hidden}
+/* Hero mesh canvas sits behind the typed title */
+.hero-mesh-svg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.9}
+.hero-inner, .hero-typed{position:relative;z-index:2}
+.hero-mesh-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* WebGL hero container for three.js background */
+#hero-3d{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.95}
+#hero-3d canvas{width:100%;height:100%;display:block}
+.hero-sub{color:var(--muted);max-width:780px}
+.hero-button{display:inline-block;margin-top:6px;padding:12px 20px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#02221a;border-radius:12px;text-decoration:none;font-weight:700;cursor:pointer;border:none}
+
+.rh-services{padding:40px 0 20px}
+.rh-projects{padding:20px 0 80px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project-card{background:var(--card);border-radius:12px;padding:10px;box-shadow:0 6px 18px rgba(2,18,26,0.5);overflow:hidden;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column}
+.project-card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.project-card--service .card-media{height:90px;display:flex;align-items:center;justify-content:center;margin-bottom:0}
+.project-card--service .card-media img{max-width:30% !important;height:auto !important;width:auto !important;object-fit:contain !important;display:block;margin:0 auto}
+.service-icon{max-width:30% !important;height:auto !important;width:auto !important;object-fit:contain !important;display:block;margin:0 auto}
+.card-media svg{width:100%;height:160px;display:block;border-radius:8px}
+.project-card--service .card-media svg{height:90px;width:100%}
+.card-sparkline{margin-top:8px;margin-bottom:0}
+.card-body{padding:10px}
+.card-title{margin:6px 0 4px;font-size:18px}
+.card-sub{color:var(--muted);margin:0 0 8px}
+.card-desc{color:#d6e6f7;font-size:14px}
+.card-link{display:inline-block;margin-top:10px;color:var(--accent);text-decoration:none;font-weight:700}
+.no-projects{color:var(--muted)}
+
+.rh-footer{border-top:1px solid rgba(255,255,255,0.03);padding:20px 0;color:var(--muted)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-title{font-size:36px}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .rh-nav{display:none}
+  .hero-title{font-size:28px}
+}
+
+/* Typing cursor for hero title */
+.hero-typed{white-space:pre;position:relative;display:inline-flex;align-items:baseline}
+/* Ensure the typed text and cursor sit inline so the cursor follows characters */
+.hero-text{display:inline-block}
+.hero-cursor{display:inline-block;width:3px;height:1.1em;background:var(--accent);margin-left:4px;vertical-align:baseline}
+.hero-cursor.blink{animation:blink 1s steps(1) infinite}
+.hero-typed-done .hero-cursor{opacity:0}
+@keyframes blink{50%{opacity:0}100%{opacity:1}}
+
+/* Contact form styles */
+.rh-contact{padding:40px 0;border-top:1px solid rgba(255,255,255,0.03)}
+.contact-form{max-width:800px}
+.contact-row-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:8px}
+.contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:#eaf6fb;width:100%;box-sizing:border-box;height:40px}
+.contact-form textarea{min-height:60px;resize:vertical;height:auto}
+.contact-form .hero-button{width:120px}
+.contact-success{background:rgba(38,227,154,0.08);border:1px solid rgba(38,227,154,0.15);padding:12px;border-radius:8px;color:var(--accent-2);margin-bottom:12px}
+
+@media (max-width:700px){
+  .contact-form{grid-template-columns:1fr}
+  .contact-form .hero-button{width:100%}
+}
+
+/* Interactive field containers */
+.contact-field{padding:8px;border-radius:10px;transition:background .18s ease,box-shadow .18s ease;cursor:text}
+.contact-row-three .contact-field{margin-top:0}
+.contact-field + .contact-field{margin-top:8px}
+.contact-field:hover{background:rgba(255,255,255,0.02);box-shadow:0 6px 14px rgba(2,18,26,0.35)}
+.contact-field label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+.contact-field .contact-input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.contact-field .contact-input:focus{outline:2px solid rgba(0,208,132,0.16);box-shadow:0 6px 18px rgba(0,208,132,0.06);border-color:var(--accent)}
+.contact-field--message .contact-input{min-height:60px}
+
