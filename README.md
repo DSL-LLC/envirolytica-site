@@ -11,18 +11,11 @@ Static copy of https://envirolytica.com, originally a Django app on Railway. No 
 
 ## Forms
 
-GitHub Pages has no server, so the two forms (contact, free-resources email signup) post to a form service.
-Create two free forms at https://formspree.io (or similar), then put the URLs in `static/js/site-config.js`:
+GitHub Pages has no server, so the two forms (contact, free-resources email signup) post to [FormSubmit](https://formsubmit.co),
+which emails each submission to `info@envirolytica.com`. Endpoints live in `static/js/site-config.js`.
 
-```js
-window.ENVIROLYTICA_FORMS = {
-  contact: "https://formspree.io/f/xxxxxxxx",
-  resources: "https://formspree.io/f/yyyyyyyy",
-};
-```
-
-Until set, the forms show "This form isn't connected yet." Submissions from the old Django database are not migrated;
-export them from Railway before deleting that service.
+**One-time activation:** the first submission makes FormSubmit email an activation link to that address; click it once.
+Submissions from the old Django database are not migrated; export them from Railway before deleting that service.
 
 ## Deploy
 
